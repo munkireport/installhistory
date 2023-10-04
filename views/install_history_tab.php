@@ -9,6 +9,7 @@
 		<tr>
 			<th data-i18n="name"></th>
 			<th data-i18n="version"></th>
+			<th data-i18n="installhistory.package_identifier"></th>
 			<th data-i18n="installhistory.install_date"></th>
 			<th data-i18n="installhistory.process_name"></th>
 		</tr>
@@ -31,6 +32,7 @@ $(document).on('appReady', function(){
 		var row = '<tr>'+
 			'<td>'+item.displayName+'</td>'+
 			'<td>'+item.displayVersion+'</td>'+
+			'<td>'+item.packageIdentifiers+'</td>'+
 			'<td>'+item.date+'</td>'+
 			'<td>'+item.processName+'</td>'+
 		'</tr>';
@@ -46,7 +48,7 @@ $(document).on('appReady', function(){
 				$('#history-cnt-<?=$apple?>').html(oSettings.fnRecordsTotal());
 			},
 			"fnCreatedRow": function( nRow, aData, iDataIndex ){
-				mr.listingFormatter.timestampToMoment(2, nRow)
+				mr.listingFormatter.timestampToMoment(3, nRow)
 			}
 		});
 	});
