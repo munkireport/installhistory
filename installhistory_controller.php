@@ -33,7 +33,7 @@ class Installhistory_controller extends Module_controller
         }else{
             $where[] = ['installhistory.packageIdentifiers', 'NOT LIKE', 'com.apple.%'];
         }
-        return Installhistory_model::select('displayName', 'displayVersion', 'date', 'processName')
+        return Installhistory_model::select('displayName', 'displayVersion', 'packageIdentifiers', 'date', 'processName')
             ->where($where)
             ->filter()
             ->get()
