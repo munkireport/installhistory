@@ -1,8 +1,8 @@
 <div id="installhistory-tab"></div>
 <?php if($apple):?>
-<h2><i class="fa fa-circle-check"></i> <span data-i18n="installhistory.installed_apple_software"></span></h2>
+<h2><span data-i18n="installhistory.installed_apple_software"></span></h2>
 <?php else:?>
-<h2><i class="fa fa-align-justify"></i> <span data-i18n="installhistory.installed_third_party_software"></span></h2>
+<h2><span data-i18n="installhistory.installed_third_party_software"></span></h2>
 <?php endif?>
 <table class="install-history-<?=$apple?> table table-striped table-bordered">
   <thead>
