@@ -3,7 +3,9 @@ Installhistory module
 
 Gathers installhistory information found in `/Library/Receipts/InstallHistory.plist`
 
-The table provides the following information per 'item':
+## Table Schema
+
+The table provides the following information per item:
 
 * id (int) Unique id
 * serial_number (string) Serial Number
@@ -12,4 +14,3 @@ The table provides the following information per 'item':
 * displayVersion (string) Display version
 * packageIdentifiers (string) Identifiers
 * processName (string) Name of installing process
-

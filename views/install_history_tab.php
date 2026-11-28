@@ -1,8 +1,8 @@
 <div id="installhistory-tab"></div>
 <?php if($apple):?>
-<h2 data-i18n="installhistory.installed_apple_software"></h2>
+<h2><span data-i18n="installhistory.installed_apple_software"></span></h2>
 <?php else:?>
-<h2 data-i18n="installhistory.installed_third_party_software"></h2>
+<h2><span data-i18n="installhistory.installed_third_party_software"></span></h2>
 <?php endif?>
 <table class="install-history-<?=$apple?> table table-striped table-bordered">
   <thead>
@@ -26,24 +26,24 @@ $(document).on('appReady', function(){
 	<?php endif?>
 
 	$.getJSON(url, function(data){
-		tbody = $('table.install-history-<?=$apple?> tbody');
+		var tbody = $('table.install-history-<?=$apple?> tbody');
+		var rows = [];
 		$.each(data, function(i,item){
+			var row = $('<tr>')
+				.append($('<td>').text(item.displayName || ''))
+				.append($('<td>').text(item.displayVersion || ''))
+				.append($('<td>').text(item.packageIdentifiers || ''))
+				.append($('<td>').text(item.date || ''))
+				.append($('<td>').text(item.processName || ''));
 
-		var row = '<tr>'+
-			'<td>'+item.displayName+'</td>'+
-			'<td>'+item.displayVersion+'</td>'+
-			'<td>'+item.packageIdentifiers+'</td>'+
-			'<td>'+item.date+'</td>'+
-			'<td>'+item.processName+'</td>'+
-		'</tr>';
-
-		tbody.append(row)
+			rows.push(row);
 		});
+		tbody.append(rows);
 
 		// Initialize datatables
 		$('.install-history-<?=$apple; ?>').dataTable({
 			"bServerSide": false,
-			"aaSorting": [[1,'asc']],
+			"aaSorting": [[3,'desc']],
 			"fnDrawCallback": function( oSettings ) {
 				$('#history-cnt-<?=$apple?>').html(oSettings.fnRecordsTotal());
 			},
